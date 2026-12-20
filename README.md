@@ -4,7 +4,7 @@ GPUInsight benchmarks compute and machine learning workloads on a CPU and a GPU,
 
 It runs on one machine at a time. It supports CPUs, NVIDIA GPUs through CUDA, and Apple GPUs through Metal (MPS), and it always reports them separately.
 
-![Speed relative to the CPU on an Apple M2](docs/images/comparison.jpg)
+![Dashboard overview: GPU speed relative to the CPU for eight workloads on an Apple M2](docs/images/overview.png)
 
 ## The problem
 
@@ -38,6 +38,8 @@ What they show:
 - **The sort result says more about the CPU baseline than the GPU.** In a separate check, PyTorch's CPU sort took the same time with 1 thread as with 4, so this compares a whole GPU with one CPU core.
 - **Half precision helped the CNN more than matmul.** In the latest run, float16 was 1.4× to 1.5× faster for CNN inference and 1.1× faster for large matmuls.
 - **Very short GPU jobs are noisy.** The typical median moved about 2% between runs, but MLP inference at batch 128 on the GPU varied by up to 1.8×.
+
+![Batch size view: throughput and waiting time for CNN inference on an Apple M2](docs/images/batch-size.png)
 
 ## Setup
 

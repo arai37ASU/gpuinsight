@@ -12,7 +12,7 @@ SATURATION_SHARE = 0.90
 
 DEVICE_LABELS = {"cpu": "CPU", "cuda": "CUDA GPU", "mps": "Apple GPU (MPS)"}
 SPEEDUP_COLUMNS = [
-    "run_id", "case_key", "workload", "case", "device", "device_name",
+    "run_id", "case_key", "workload", "case", "family", "scale", "device", "device_name",
     "cpu_median_ms", "gpu_median_ms", "speedup", "noisy",
 ]
 BATCH_COLUMNS = [
@@ -30,6 +30,17 @@ def describe_case(row) -> str:
     else:
         text = f"{row['model'].upper()} {row['workload']}, batch {int(row['batch_size'])}"
     return f"{text}, half precision" if row["dtype"] == "float16" else text
+
+
+def describe_family(row) -> str:
+    """The kind of work, without its size."""
+    if row["workload"] == "matmul":
+        name = "Matrix multiply"
+    elif row["workload"] == "tensor_ops":
+        name = row["operation"].capitalize()
+    else:
+        name = f"{row['model'].upper()} {row['workload']}"
+    return f"{name}, float16" if row["dtype"] == "float16" else name
 
 
 def completed(frame: pd.DataFrame) -> pd.DataFrame:
@@ -51,6 +62,9 @@ def speedups(frame: pd.DataFrame) -> pd.DataFrame:
     if pairs.empty:
         return pd.DataFrame(columns=SPEEDUP_COLUMNS)
     pairs["case"] = pairs.apply(describe_case, axis=1)
+    pairs["family"] = pairs.apply(describe_family, axis=1)
+    # Each workload has exactly one size parameter, so the others are empty.
+    pairs["scale"] = pairs["size"].fillna(pairs["elements"]).fillna(pairs["batch_size"])
     pairs["speedup"] = pairs["median_ms_cpu"] / pairs["median_ms"]
     pairs["noisy"] = (pairs["cv"] > NOISY_CV) | (pairs["cv_cpu"] > NOISY_CV)
     pairs = pairs.rename(columns={"median_ms_cpu": "cpu_median_ms", "median_ms": "gpu_median_ms"})

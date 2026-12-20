@@ -1,11 +1,12 @@
 [theme]
 base = "light"
-primaryColor = "#2370cd"
+primaryColor = "#16191d"
 backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f5f5f5"
-textColor = "#191919"
-borderColor = "#dcdcdc"
-baseRadius = "0.2rem"
+secondaryBackgroundColor = "#f4f5f6"
+textColor = "#16191d"
+borderColor = "#d5d9dd"
+baseRadius = "0.125rem"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
 
 [client]
 toolbarMode = "minimal"
