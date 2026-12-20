@@ -1,0 +1,11 @@
+# Deliberately asks for more memory than most machines have, to show how failures are recorded.
+# The 60,000 x 60,000 case needs about 40 GB and is refused before anything is allocated.
+name: memory-limit
+seed: 42
+devices: auto
+warmup: 1
+repeats: 3
+utilization_seconds: 2
+workloads:
+  - type: matmul
+    size: [512, 60000]

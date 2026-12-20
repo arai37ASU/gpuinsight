@@ -1,0 +1,9 @@
+# Versions the project was built and tested with. pyproject.toml has the looser minimums.
+torch==2.16.0
+numpy==2.5.5
+pandas==3.1.2
+plotly==7.2.0
+streamlit==1.68.0
+PyYAML==6.0.5
+psutil==7.2.2
+nvidia-ml-py==13.620.70

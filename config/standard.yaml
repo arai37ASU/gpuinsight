@@ -1,0 +1,41 @@
+# Main benchmark. Sizes are chosen to show where a GPU starts to pay off
+# and to fit on an 8 GB laptop.
+name: standard
+seed: 42
+devices: auto        # every device present: cpu, cuda, mps
+warmup: 5
+repeats: 30
+utilization_seconds: 3
+workloads:
+  - type: matmul
+    size: [128, 256, 512, 1024, 2048]
+    dtype: float32
+    iterations: 5
+
+  # Same work at half precision, to see whether it is actually faster.
+  # GPU only: PyTorch has no fast float16 matmul for many CPUs. One 2048 x 2048
+  # product took 7 seconds on an M2, so repeating it would add many minutes.
+  - type: matmul
+    size: [1024, 2048]
+    dtype: float16
+    gpu_only: true
+    iterations: 5
+
+  - type: tensor_ops
+    operation: [elementwise, reduction, sort]
+    elements: [10000, 1000000, 10000000]
+    iterations: 3
+
+  - type: inference
+    model: [mlp, cnn]
+    batch_size: [1, 8, 32, 128, 512]
+
+  - type: inference
+    model: cnn
+    batch_size: [32, 128, 512]
+    dtype: float16
+    gpu_only: true
+
+  - type: training
+    model: [mlp, cnn]
+    batch_size: [16, 64, 256]

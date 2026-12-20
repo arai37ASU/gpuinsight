@@ -1,0 +1,552 @@
+{
+  "run_id": "20261220T125358Z-quick-f3abcc",
+  "started_at": "2026-12-20T12:53:58+00:00",
+  "finished_at": "2026-12-20T12:54:01+00:00",
+  "status": "completed",
+  "environment": {
+    "processor": "Apple M2",
+    "architecture": "arm64",
+    "physical_cores": 8,
+    "logical_cores": 8,
+    "system_memory_gb": 8.0,
+    "operating_system": "Darwin 25.6.0",
+    "python_version": "3.13.15",
+    "torch_version": "2.16.0",
+    "torch_cpu_threads": 4,
+    "available_devices": [
+      "cpu",
+      "mps"
+    ],
+    "cuda_available": false,
+    "cuda": null,
+    "mps": {
+      "name": "Apple M2 GPU (Metal)",
+      "recommended_memory_gb": 5.33
+    }
+  },
+  "config": {
+    "name": "quick",
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "mps"
+    ],
+    "warmup": 2,
+    "repeats": 5,
+    "utilization_seconds": 2.0,
+    "cases": [
+      {
+        "workload": "matmul",
+        "params": {
+          "size": 256,
+          "dtype": "float32"
+        },
+        "iterations": 5,
+        "gpu_only": false
+      },
+      {
+        "workload": "matmul",
+        "params": {
+          "size": 1024,
+          "dtype": "float32"
+        },
+        "iterations": 5,
+        "gpu_only": false
+      },
+      {
+        "workload": "tensor_ops",
+        "params": {
+          "operation": "elementwise",
+          "elements": 1000000
+        },
+        "iterations": 5,
+        "gpu_only": false
+      },
+      {
+        "workload": "inference",
+        "params": {
+          "model": "cnn",
+          "batch_size": 1,
+          "dtype": "float32"
+        },
+        "iterations": 1,
+        "gpu_only": false
+      },
+      {
+        "workload": "inference",
+        "params": {
+          "model": "cnn",
+          "batch_size": 32,
+          "dtype": "float32"
+        },
+        "iterations": 1,
+        "gpu_only": false
+      },
+      {
+        "workload": "training",
+        "params": {
+          "model": "cnn",
+          "batch_size": 32
+        },
+        "iterations": 1,
+        "gpu_only": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "case_key": "matmul|dtype=float32|size=256|iterations=5",
+      "workload": "matmul",
+      "params": {
+        "size": 256,
+        "dtype": "float32"
+      },
+      "iterations": 5,
+      "device": "cpu",
+      "device_name": "Apple M2",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 1083.4885396372254,
+      "throughput_unit": "GFLOP/s",
+      "samples_ms": [
+        0.04351660027168691,
+        0.030916600371710956,
+        0.03090839891228825,
+        0.030858200625516474,
+        0.030308400164358318
+      ],
+      "unavailable": {
+        "peak_memory_mb": "not a GPU device",
+        "allocated_memory_mb": "not a GPU device",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 0.03090839891228825,
+      "mean_ms": 0.03330164006911218,
+      "std_ms": 0.005716015023051712,
+      "min_ms": 0.030308400164358318,
+      "max_ms": 0.04351660027168691,
+      "p95_ms": 0.04099660029169172,
+      "cv": 0.17164364911725202,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": null,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "matmul|dtype=float32|size=256|iterations=5",
+      "workload": "matmul",
+      "params": {
+        "size": 256,
+        "dtype": "float32"
+      },
+      "iterations": 5,
+      "device": "mps",
+      "device_name": "Apple M2 GPU (Metal)",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 265.2060638284073,
+      "throughput_unit": "GFLOP/s",
+      "samples_ms": [
+        0.21975840209051967,
+        0.12310820166021584,
+        0.12627500109374523,
+        0.1275250018807128,
+        0.11677499860525131
+      ],
+      "unavailable": {
+        "peak_memory_mb": "PyTorch has no peak memory counter for MPS",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 0.12627500109374523,
+      "mean_ms": 0.14268832106608897,
+      "std_ms": 0.04328395218568901,
+      "min_ms": 0.11677499860525131,
+      "max_ms": 0.21975840209051967,
+      "p95_ms": 0.20131172204855827,
+      "cv": 0.30334614537682575,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": 0.75,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "matmul|dtype=float32|size=1024|iterations=5",
+      "workload": "matmul",
+      "params": {
+        "size": 1024,
+        "dtype": "float32"
+      },
+      "iterations": 5,
+      "device": "cpu",
+      "device_name": "Apple M2",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 1126.3729924411011,
+      "throughput_unit": "GFLOP/s",
+      "samples_ms": [
+        2.2382666007615626,
+        1.9783083989750594,
+        1.6746834007790312,
+        1.6095081984531134,
+        1.9056165998335928
+      ],
+      "unavailable": {
+        "peak_memory_mb": "not a GPU device",
+        "allocated_memory_mb": "not a GPU device",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 1.9056165998335928,
+      "mean_ms": 1.8812766397604719,
+      "std_ms": 0.2519862497695424,
+      "min_ms": 1.6095081984531134,
+      "max_ms": 2.2382666007615626,
+      "p95_ms": 2.186274960404262,
+      "cv": 0.13394428253870513,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": null,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "matmul|dtype=float32|size=1024|iterations=5",
+      "workload": "matmul",
+      "params": {
+        "size": 1024,
+        "dtype": "float32"
+      },
+      "iterations": 5,
+      "device": "mps",
+      "device_name": "Apple M2 GPU (Metal)",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 1885.5390659786678,
+      "throughput_unit": "GFLOP/s",
+      "samples_ms": [
+        1.4499083976261318,
+        1.1553834017831832,
+        1.1383667995687574,
+        0.8247668010881171,
+        0.8215584006393328
+      ],
+      "unavailable": {
+        "peak_memory_mb": "PyTorch has no peak memory counter for MPS",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 1.1383667995687574,
+      "mean_ms": 1.0779967601411045,
+      "std_ms": 0.26355148664343925,
+      "min_ms": 0.8215584006393328,
+      "max_ms": 1.4499083976261318,
+      "p95_ms": 1.391003398457542,
+      "cv": 0.24448263333272138,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": 12.0,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "tensor_ops|elements=1000000|operation=elementwise|iterations=5",
+      "workload": "tensor_ops",
+      "params": {
+        "operation": "elementwise",
+        "elements": 1000000
+      },
+      "iterations": 5,
+      "device": "cpu",
+      "device_name": "Apple M2",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 2803.738832807203,
+      "throughput_unit": "M elements/s",
+      "samples_ms": [
+        0.6058331986423582,
+        0.4721000004792586,
+        0.3547415981302038,
+        0.348566600587219,
+        0.35666660114657134
+      ],
+      "unavailable": {
+        "peak_memory_mb": "not a GPU device",
+        "allocated_memory_mb": "not a GPU device",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 0.35666660114657134,
+      "mean_ms": 0.4275815997971222,
+      "std_ms": 0.11217563624375336,
+      "min_ms": 0.348566600587219,
+      "max_ms": 0.6058331986423582,
+      "p95_ms": 0.5790865590097383,
+      "cv": 0.26234907277810404,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": null,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "tensor_ops|elements=1000000|operation=elementwise|iterations=5",
+      "workload": "tensor_ops",
+      "params": {
+        "operation": "elementwise",
+        "elements": 1000000
+      },
+      "iterations": 5,
+      "device": "mps",
+      "device_name": "Apple M2 GPU (Metal)",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 2124.909854094638,
+      "throughput_unit": "M elements/s",
+      "samples_ms": [
+        0.4946831992128864,
+        0.45712499995715916,
+        0.4706081992480904,
+        0.5699168017599732,
+        0.4696499992860481
+      ],
+      "unavailable": {
+        "peak_memory_mb": "PyTorch has no peak memory counter for MPS",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 0.4706081992480904,
+      "mean_ms": 0.49239663989283144,
+      "std_ms": 0.04541706242649139,
+      "min_ms": 0.45712499995715916,
+      "max_ms": 0.5699168017599732,
+      "p95_ms": 0.5548700812505558,
+      "cv": 0.09223674320031158,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": 7.75,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "inference|batch_size=1|dtype=float32|model=cnn|iterations=1",
+      "workload": "inference",
+      "params": {
+        "model": "cnn",
+        "batch_size": 1,
+        "dtype": "float32"
+      },
+      "iterations": 1,
+      "device": "cpu",
+      "device_name": "Apple M2",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 2789.727130619575,
+      "throughput_unit": "samples/s",
+      "samples_ms": [
+        0.5534999945666641,
+        0.3381670103408396,
+        0.41274999966844916,
+        0.35845799720846117,
+        0.2905000001192093
+      ],
+      "unavailable": {
+        "peak_memory_mb": "not a GPU device",
+        "allocated_memory_mb": "not a GPU device",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 0.35845799720846117,
+      "mean_ms": 0.39067500038072467,
+      "std_ms": 0.10103135566994678,
+      "min_ms": 0.2905000001192093,
+      "max_ms": 0.5534999945666641,
+      "p95_ms": 0.5253499955870211,
+      "cv": 0.25860716854543714,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": null,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "inference|batch_size=1|dtype=float32|model=cnn|iterations=1",
+      "workload": "inference",
+      "params": {
+        "model": "cnn",
+        "batch_size": 1,
+        "dtype": "float32"
+      },
+      "iterations": 1,
+      "device": "mps",
+      "device_name": "Apple M2 GPU (Metal)",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 1634.8765001271845,
+      "throughput_unit": "samples/s",
+      "samples_ms": [
+        2.228208992164582,
+        0.898540994967334,
+        0.5494590004673228,
+        0.5612920067505911,
+        0.6116669974289834
+      ],
+      "unavailable": {
+        "peak_memory_mb": "PyTorch has no peak memory counter for MPS",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 0.6116669974289834,
+      "mean_ms": 0.9698335983557627,
+      "std_ms": 0.7177213274805895,
+      "min_ms": 0.5494590004673228,
+      "max_ms": 2.228208992164582,
+      "p95_ms": 1.9622753927251322,
+      "cv": 0.740045847759245,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": 0.377685546875,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "inference|batch_size=32|dtype=float32|model=cnn|iterations=1",
+      "workload": "inference",
+      "params": {
+        "model": "cnn",
+        "batch_size": 32,
+        "dtype": "float32"
+      },
+      "iterations": 1,
+      "device": "cpu",
+      "device_name": "Apple M2",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 6435.071136550713,
+      "throughput_unit": "samples/s",
+      "samples_ms": [
+        4.870999997365288,
+        4.0622910019010305,
+        5.7884590059984475,
+        5.159499996807426,
+        4.972750000888482
+      ],
+      "unavailable": {
+        "peak_memory_mb": "not a GPU device",
+        "allocated_memory_mb": "not a GPU device",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 4.972750000888482,
+      "mean_ms": 4.970800000592135,
+      "std_ms": 0.6203882618049842,
+      "min_ms": 4.0622910019010305,
+      "max_ms": 5.7884590059984475,
+      "p95_ms": 5.662667204160243,
+      "cv": 0.12480652243724992,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": null,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "inference|batch_size=32|dtype=float32|model=cnn|iterations=1",
+      "workload": "inference",
+      "params": {
+        "model": "cnn",
+        "batch_size": 32,
+        "dtype": "float32"
+      },
+      "iterations": 1,
+      "device": "mps",
+      "device_name": "Apple M2 GPU (Metal)",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 16869.10482170607,
+      "throughput_unit": "samples/s",
+      "samples_ms": [
+        2.319833991350606,
+        1.8969589873449877,
+        1.862124991021119,
+        2.577291990746744,
+        1.7880420055007562
+      ],
+      "unavailable": {
+        "peak_memory_mb": "PyTorch has no peak memory counter for MPS",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 1.8969589873449877,
+      "mean_ms": 2.0888503931928426,
+      "std_ms": 0.3430164072508132,
+      "min_ms": 1.7880420055007562,
+      "max_ms": 2.577291990746744,
+      "p95_ms": 2.5258003908675164,
+      "cv": 0.16421300844169454,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": 0.741943359375,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "training|batch_size=32|model=cnn|iterations=1",
+      "workload": "training",
+      "params": {
+        "model": "cnn",
+        "batch_size": 32
+      },
+      "iterations": 1,
+      "device": "cpu",
+      "device_name": "Apple M2",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 2232.6164484351334,
+      "throughput_unit": "samples/s",
+      "samples_ms": [
+        14.914833998773247,
+        15.216333995340392,
+        11.77050000114832,
+        14.332958991872147,
+        11.097750000772066
+      ],
+      "unavailable": {
+        "peak_memory_mb": "not a GPU device",
+        "allocated_memory_mb": "not a GPU device",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 14.332958991872147,
+      "mean_ms": 13.466475397581235,
+      "std_ms": 1.8972173122607987,
+      "min_ms": 11.097750000772066,
+      "max_ms": 15.216333995340392,
+      "p95_ms": 15.156033996026963,
+      "cv": 0.14088447468604628,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": null,
+      "gpu_utilization_pct": null
+    },
+    {
+      "case_key": "training|batch_size=32|model=cnn|iterations=1",
+      "workload": "training",
+      "params": {
+        "model": "cnn",
+        "batch_size": 32
+      },
+      "iterations": 1,
+      "device": "mps",
+      "device_name": "Apple M2 GPU (Metal)",
+      "status": "completed",
+      "error_type": null,
+      "error_message": null,
+      "throughput": 7248.839054340764,
+      "throughput_unit": "samples/s",
+      "samples_ms": [
+        7.181250010035001,
+        6.269874997087754,
+        4.414499999256805,
+        3.954792002332397,
+        3.7589160056086257
+      ],
+      "unavailable": {
+        "peak_memory_mb": "PyTorch has no peak memory counter for MPS",
+        "gpu_utilization_pct": "only NVIDIA GPUs expose utilization through NVML"
+      },
+      "median_ms": 4.414499999256805,
+      "mean_ms": 5.115866602864116,
+      "std_ms": 1.523061740098133,
+      "min_ms": 3.7589160056086257,
+      "max_ms": 7.181250010035001,
+      "p95_ms": 6.9989750074455515,
+      "cv": 0.29771334132235727,
+      "peak_memory_mb": null,
+      "allocated_memory_mb": 1.46728515625,
+      "gpu_utilization_pct": null
+    }
+  ]
+}

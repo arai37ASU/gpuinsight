@@ -1,0 +1,21 @@
+# Small run that finishes in seconds. Use it to check that everything works.
+name: quick
+seed: 42
+devices: auto
+warmup: 2
+repeats: 5
+utilization_seconds: 2
+workloads:
+  - type: matmul
+    size: [256, 1024]
+    iterations: 5
+  - type: tensor_ops
+    operation: elementwise
+    elements: 1000000
+    iterations: 5
+  - type: inference
+    model: cnn
+    batch_size: [1, 32]
+  - type: training
+    model: cnn
+    batch_size: 32
