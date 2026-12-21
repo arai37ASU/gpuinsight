@@ -204,9 +204,3 @@ This is a single-machine learning project. It does not manage a cluster, schedul
 - Designing a benchmark that separates signal from noise
 - A validated data pipeline that handles failures and is safe to rerun
 - Turning measurements into recommendations, with the limits stated
-
-## Possible next steps
-
-- Add CUDA results from the notebook
-- Measure host-to-device transfer time
-- Compare `torch.compile` and mixed-precision training with the current baseline
