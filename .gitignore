@@ -9,5 +9,4 @@ __pycache__/
 *.zip
 outputs/*
 !outputs/.gitkeep
-.claude/
 docs/interview-notes.md
